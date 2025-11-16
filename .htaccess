@@ -1,0 +1,14 @@
+RewriteEngine On
+ErrorDocument 404  https://websitedesigningcompanyindia.in/rivaado/cms/404
+ErrorDocument 403  https://websitedesigningcompanyindia.in/rivaado/cms/404
+
+
+RewriteRule ^blogs/([a-zA-Z0-9-/]+)$ blog-detail.php?bpurl=$1 [QSA]
+RewriteRule ^product/([a-zA-Z0-9-/]+)$ product-detail.php?purl=$1 [QSA]
+RewriteRule ^produc/([a-zA-Z0-9-/]+)$ new-product-detail.php?purl=$1 [QSA]
+RewriteRule ^([a-zA-Z0-9-/]+)/([a-zA-Z0-9-/]+)/([a-zA-Z0-9-/]+)$ shop.php?curl=$1&surl=$2&scurl=$3 [QSA]
+RewriteRule ^([a-zA-Z0-9-/]+)/([a-zA-Z0-9-/]+)$ shop.php?curl=$1&surl=$2 [QSA]
+
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule (.*) $1\.php [L]
